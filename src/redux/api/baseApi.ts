@@ -16,7 +16,7 @@ import {
 
 
 const rawBaseQuery = fetchBaseQuery({
-    baseUrl: process.env.NEXT_PUBLIC_API_URL,
+    baseUrl: 'https://medicine-recorded-backend-production.up.railway.app/api/v1',
     credentials: "include",
     timeout: 20000,
     prepareHeaders: (headers) => {
@@ -66,10 +66,10 @@ const baseQuery: BaseQueryFn<
 
         const refreshData = refreshResult.data as
             | {
-                  data?: {
-                      accessToken?: string | null;
-                  };
-              }
+                data?: {
+                    accessToken?: string | null;
+                };
+            }
             | undefined;
         const accessToken = refreshData?.data?.accessToken;
 
